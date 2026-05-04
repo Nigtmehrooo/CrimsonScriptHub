@@ -54,7 +54,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 	local RootPart = Character:WaitForChild("HumanoidRootPart")
 	
 	-- ==================== ADMIN CHECK ====================
-	local ADMIN_IDS = {7984851871}
+	local ADMIN_IDS = {7984851871, 5355013127}
 	local IS_ADMIN = table.find(ADMIN_IDS, Player.UserId) ~= nil
 	
 	print("?? CRIMSON EXECUTOR v2.0 - LOADED")
@@ -376,7 +376,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 	local CloseBtnIcon = Instance.new("TextLabel")
 	CloseBtnIcon.Size = UDim2.new(1, 0, 1, 0)
 	CloseBtnIcon.BackgroundTransparency = 1
-	CloseBtnIcon.Text = "×"
+	CloseBtnIcon.Text = "Ã—"
 	CloseBtnIcon.TextColor3 = Color3.fromRGB(200, 200, 200)
 	CloseBtnIcon.TextSize = 28
 	CloseBtnIcon.Font = Enum.Font.GothamBold
@@ -535,7 +535,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 	DisabledMessage.Position = UDim2.new(0.5, 0, 0.68, 0)
 	DisabledMessage.AnchorPoint = Vector2.new(0.5, 0.5)
 	DisabledMessage.BackgroundTransparency = 1
-	DisabledMessage.Text = "Der Tab wurde aus bestimmten Gründen\ntemporär deaktiviert."
+	DisabledMessage.Text = "Der Tab wurde aus bestimmten GrÃ¼nden\ntemporÃ¤r deaktiviert."
 	DisabledMessage.TextColor3 = Color3.fromRGB(180, 180, 180)
 	DisabledMessage.TextSize = 18
 	DisabledMessage.Font = Enum.Font.GothamMedium
@@ -579,7 +579,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 		{Name = "Settings", Icon = Icons.Settings}
 	}
 	
-	-- Admin Tab nur für Admins
+	-- Admin Tab nur fÃ¼r Admins
 	if IS_ADMIN then
 		table.insert(Tabs, {Name = "Admin", Icon = Icons.Admin})
 	end
@@ -1039,7 +1039,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 	
 		if method == "FireServer" or method == "InvokeServer" then
 			if _G.CrimsonSettings.Combat.SilentAim then
-				-- Miss Chance für Anti-Cheat
+				-- Miss Chance fÃ¼r Anti-Cheat
 				local missChance = _G.CrimsonSettings.Combat.SilentAimMissChance
 				local shouldMiss = math.random(1, 100) <= missChance
 	
@@ -1072,7 +1072,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 		local function createESPForCharacter(char)
 			if not char then return end
 	
-			-- Erstelle Highlight für Glow-Effekt durch Wände
+			-- Erstelle Highlight fÃ¼r Glow-Effekt durch WÃ¤nde
 			local highlight = Instance.new("Highlight")
 			highlight.Name = "ESP_Highlight"
 			highlight.FillColor = PrimaryColor
@@ -1082,7 +1082,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 			highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
 			highlight.Parent = char
 	
-			-- Erstelle BillboardGui für Name und Distance
+			-- Erstelle BillboardGui fÃ¼r Name und Distance
 			local hrp = char:FindFirstChild("HumanoidRootPart")
 			local espGui = nil
 	
@@ -1286,7 +1286,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 				end
 			end
 	
-			-- Auto Collect All (größerer Range)
+			-- Auto Collect All (grÃ¶ÃŸerer Range)
 			if _G.CrimsonSettings.Brainrot.AutoCollectAll then
 				for _, obj in pairs(workspace:GetDescendants()) do
 					if obj:IsA("Part") and (obj.Name:lower():find("coin") or obj.Name:lower():find("brainrot") or obj.Name:lower():find("orb") or obj.Name:lower():find("gem") or obj.Name:lower():find("cash")) then
@@ -1366,7 +1366,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 				end
 			end
 	
-			-- Noclip für Brainrot
+			-- Noclip fÃ¼r Brainrot
 			if _G.CrimsonSettings.Brainrot.Noclip and Character then
 				for _, part in pairs(Character:GetDescendants()) do
 					if part:IsA("BasePart") and part.CanCollide then
@@ -1488,7 +1488,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 		end
 	
 		TabButton.MouseButton1Click:Connect(function()
-			-- Prüfe ob Tab disabled ist
+			-- PrÃ¼fe ob Tab disabled ist
 			if _G.DisabledTabs[tab.Name] then
 				-- Zeige Disabled Screen
 				for name, data in pairs(TabContents) do data.Visible = false end
@@ -1984,7 +1984,7 @@ local function AAWE_fake_script() -- ScreenGui.LocalScript
 	
 	print("? Tab Content Filled!")
 	
-	-- ADMIN PANEL (Nur für Admins)
+	-- ADMIN PANEL (Nur fÃ¼r Admins)
 	if IS_ADMIN then
 		CreateSection(TabContents["Admin"], "Tab Management")
 	
